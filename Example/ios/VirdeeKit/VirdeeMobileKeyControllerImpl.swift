@@ -77,6 +77,7 @@ final class VirdeeMobileKeyControllerImpl: VirdeeMobileKeyController {
             phase: phase,
             isRecovering: snapshot["isRecovering"] as? Bool ?? false,
             bluetooth: VirdeeBluetoothIssue(code: code),
+            credential: VirdeeCredentialIssue(code: code),
             errorCode: code,
             errorMessage: snapshot["errorMessage"] as? String,
             errorCount: snapshot["errorCount"] as? Int ?? 0,
@@ -93,6 +94,7 @@ final class VirdeeMobileKeyControllerImpl: VirdeeMobileKeyController {
 
         VirdeeLog.shared.debug("flow", "mobileKey \(next.phase.rawValue)"
             + (next.bluetooth.map { " bluetooth:\($0.rawValue)" } ?? "")
+            + (next.credential.map { " credential:\($0.rawValue)" } ?? "")
             + (next.errorCode.map { " [\($0)]" } ?? ""))
         subject.send(next)
     }

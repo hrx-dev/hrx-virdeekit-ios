@@ -17,14 +17,14 @@ public enum VirdeeKitVersion {
 
     /// VirdeeKit's own semver — the version of the `VirdeeService` contract,
     /// not of the Virdee SDK inside it.
-    public static let version = "0.7.0"
+    public static let version = "0.8.0"
 
     /// The `@virdee-inc/sdk-core` release this binary was built against.
-    public static let sdkCore = "4.2.0"
+    public static let sdkCore = "4.3.2"
 
     /// Vendor plugins compiled in.
     public static let plugins = [
-        "sdk-mobile-key-seos": "1.1.1",
+        "sdk-mobile-key-seos": "1.1.2",
         "sdk-idv-clear": "1.2.0",
     ]
 

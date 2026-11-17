@@ -2431,9 +2431,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@virdee-inc/sdk-core@npm:^4.1.0":
-  version: 4.2.0
-  resolution: "@virdee-inc/sdk-core@npm:4.2.0"
+"@virdee-inc/sdk-core@npm:4.3.2":
+  version: 4.3.2
+  resolution: "@virdee-inc/sdk-core@npm:4.3.2"
   dependencies:
     "@apollo/client": "npm:^3.11.0"
     apollo-upload-client: "npm:^18.0.1"
@@ -2461,7 +2461,7 @@ __metadata:
       optional: true
     react-native-nitro-modules:
       optional: true
-  checksum: 10c0/efc6c67e073bbda15f0cc533953d6b37574cca895498d0ff560c379eee457f8a6daab3474a8823c91bb91cd75e8dcd072c51c1d35fabccb9af4762b6f6c58f2a
+  checksum: 10c0/8dbb686f0d063d53904d4850054848501f5c1e2b3bf515cbb45b347eab1f181ee7a229dfb1f2220a6c0a24e86d4c73e840d52c3a051b2a92ca41b0322229f8b0
   languageName: node
   linkType: hard
 
@@ -2478,16 +2478,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@virdee-inc/sdk-mobile-key-seos@npm:^1.1.1":
-  version: 1.1.1
-  resolution: "@virdee-inc/sdk-mobile-key-seos@npm:1.1.1"
+"@virdee-inc/sdk-mobile-key-seos@npm:1.1.2":
+  version: 1.1.2
+  resolution: "@virdee-inc/sdk-mobile-key-seos@npm:1.1.2"
   peerDependencies:
     "@react-navigation/native": ">=7.0.0"
     "@react-navigation/native-stack": ">=7.0.0"
-    "@virdee-inc/sdk-core": ">=4.1.0"
+    "@virdee-inc/sdk-core": ">=4.3.2"
     react: "*"
     react-native: ">=0.79.4"
-  checksum: 10c0/111338ae765092eb3b3445e218385afe44837de785223ff0721b81a06456c747594b9e04c9de9dbcf0f49bfcdc6e928c77c21f02064acd053063989bb71426a6
+  checksum: 10c0/08f713afe9fbe83213aa6e1993c13feb840dc3d754e2830524be848fb4f37bfecf8887d5c5185ca9c02ad7c526f9847e655e1b235cbe0aa06123b169c7adbc42
   languageName: node
   linkType: hard
 
@@ -6625,9 +6625,9 @@ __metadata:
     "@react-navigation/native": "npm:^7.1.6"
     "@react-navigation/native-stack": "npm:^7.3.10"
     "@types/react": "npm:^19.0.0"
-    "@virdee-inc/sdk-core": "npm:^4.1.0"
+    "@virdee-inc/sdk-core": "npm:4.3.2"
     "@virdee-inc/sdk-idv-clear": "npm:^1.2.0"
-    "@virdee-inc/sdk-mobile-key-seos": "npm:^1.1.1"
+    "@virdee-inc/sdk-mobile-key-seos": "npm:1.1.2"
     react: "npm:19.0.0"
     react-native: "npm:0.79.4"
     react-native-bluetooth-state-manager: "npm:^2.0.4"

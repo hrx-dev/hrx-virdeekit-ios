@@ -2,6 +2,69 @@
 
 Versions are git tags; SwiftPM resolves by tag. See README for the release procedure.
 
+## 0.8.0
+
+### Virdee SDK 4.3.2 and SEOS 1.1.2
+
+sdk-core 4.2.0 → 4.3.2, sdk-mobile-key-seos 1.1.1 → 1.1.2. sdk-idv-clear stays at
+1.2.0. React Native stays at 0.79.4. The plugin requires core `>=4.3.2`, so the two
+move together.
+
+The headline is PRD-11966, "Phone keeps a revoked ASSA key after a room move": the
+plugin now drops a key the property revoked instead of holding it, terminating the
+endpoint to do so, and refuses to re-provision the same dead key id twice in a
+session. That is the room-change case, and it was never fixed by the backend alone.
+
+What the upgrade does *not* touch is the part that matters for a host: the
+`useMobileKey` contract, `MobileKeyStatus`, `useAccessGrant`, `VirdeeSDK` and
+`IDVerification` are unchanged — their declarations are identical between the two
+releases. The vendored `SeosMobileKeysSDK.xcframework` is also byte-for-byte the same
+10.0.2 binary, so that target is unchanged in this release.
+
+Dependencies are now pinned exactly rather than by caret. The JS bundle is baked into
+the framework at build time, so a floating range meant a later rebuild could pick up a
+different SDK without anything recording it.
+
+### `VirdeeCredentialIssue`
+
+```swift
+if let credential = state.credential {   // .revoked | .expired
+    // "Try Again" cannot help — the access grant is gone.
+}
+```
+
+SEOS 1.1.2 reports a revoked key as `CREDENTIAL_CANCELLED` where 1.1.1 reported the
+generic `PLUGIN_INIT_FAILED`. Together with `CREDENTIAL_EXPIRED` from the live expiry
+event, these are the only two failures `retry()` cannot recover: provisioning would run
+again against the same dead access grant and fail identically.
+
+The code already reached hosts through `errorCode`, so this adds no information — it
+stops every host from having to know which raw strings are terminal, the way
+`VirdeeBluetoothIssue` already does for the Bluetooth codes. `retry()` is left callable
+in that state rather than silently ignored: the kit reports, the screen decides.
+
+`VirdeeMobileKeyState` gains one field, and the enum is new. Nothing is removed.
+
+### Also
+
+`verify-package.sh` now exercises the mobile key controller as well. The 0.7.0 API was
+never in the consumer it compiles, so a break in `makeMobileKeyController`,
+`VirdeeMobileKeyController` or `VirdeeMobileKeyState` would have reached a tag.
+
+### Upgrading
+
+Additive. Existing code compiles unchanged. Hosts drawing their own key screen should
+check `state.credential` before offering a retry, and will want copy for the revoked
+case — a guest whose room moved gets a key that cannot be recovered on the phone.
+
+### Not verified
+
+The key flow still has not been run end to end: it needs a physical device for BLE and
+live credentials. Checked here is that the package compiles, that a consumer reaches
+every public type, and that the new mapping covers both credential codes the plugin can
+emit — `CREDENTIAL_CANCELLED` and `CREDENTIAL_EXPIRED`, confirmed by reading the
+plugin's sources rather than its release notes.
+
 ## 0.7.0
 
 ### A headless mobile key, alongside the existing one

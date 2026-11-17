@@ -91,10 +91,20 @@ public enum VirdeeBluetoothIssue : Swift.String, Swift.Equatable, Swift.Sendable
     get
   }
 }
+public enum VirdeeCredentialIssue : Swift.String, Swift.Equatable, Swift.Sendable {
+  case revoked
+  case expired
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
 public struct VirdeeMobileKeyState : Swift.Equatable, Swift.Sendable {
   public let phase: VirdeeKit.VirdeeMobileKeyPhase
   public let isRecovering: Swift.Bool
   public let bluetooth: VirdeeKit.VirdeeBluetoothIssue?
+  public let credential: VirdeeKit.VirdeeCredentialIssue?
   public let errorCode: Swift.String?
   public let errorMessage: Swift.String?
   public let errorCount: Swift.Int
@@ -180,5 +190,7 @@ extension VirdeeKit.VirdeeMobileKeyPhase : Swift.Hashable {}
 extension VirdeeKit.VirdeeMobileKeyPhase : Swift.RawRepresentable {}
 extension VirdeeKit.VirdeeBluetoothIssue : Swift.Hashable {}
 extension VirdeeKit.VirdeeBluetoothIssue : Swift.RawRepresentable {}
+extension VirdeeKit.VirdeeCredentialIssue : Swift.Hashable {}
+extension VirdeeKit.VirdeeCredentialIssue : Swift.RawRepresentable {}
 extension VirdeeKit.VirdeeLogLevel : Swift.Hashable {}
 extension VirdeeKit.VirdeeLogLevel : Swift.RawRepresentable {}
