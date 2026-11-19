@@ -70,11 +70,38 @@ enum Consumer {
         service.refresh()
         service.presentIDVerification()
         service.presentMobileKey()
+
+        let key: any VirdeeMobileKeyController = service.makeMobileKeyController(unlockTimeout: 10)
+        key.start()
+        key.start(autoActivate: false)
+        key.openLock()
+        key.cancelUnlock()
+        key.retry()
+        key.dismissError()
+        key.stop()
+
+        let keyState: VirdeeMobileKeyState = key.currentState
+        _ = (keyState.phase, keyState.isRecovering, keyState.statusMessage, keyState.errorCount)
+        _ = (keyState.errorCode, keyState.errorMessage, keyState.roomName, keyState.floor)
+        _ = (keyState.unlockRemainingSeconds, keyState.unlockProgress)
+
+        // Both failure kinds are the reason a host branches at all; a state that
+        // stopped publishing one would still compile without these.
+        switch keyState.bluetooth {
+        case .off, .permissionDenied, .unsupported, .resetting, .communicationFailed, .none:
+            break
+        }
+        switch keyState.credential {
+        case .revoked, .expired, .none:
+            break
+        }
+
         service.stop()
 
         _ = service.requirements.map { (r: VirdeeRequirement) in (r.type, r.status, r.isComplete, r.displayName) }
         _ = VirdeeKitVersion.version
         _ = VirdeeFlowOutcome.failed(code: "", message: "")
+        _ = key.state
 
         return service.events
     }

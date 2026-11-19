@@ -205,6 +205,12 @@ key.state
         default:                break
         }
 
+        // The credential itself is gone — retrying runs against the same dead
+        // access grant, so this screen offers the front desk, not a button.
+        if let credential = state.credential {
+            self?.showCredentialGone(expired: credential == .expired)
+        }
+
         self?.card.room = state.roomName
     }
     .store(in: &cancellables)
@@ -216,6 +222,12 @@ key.start()            // unlock begins as soon as the key is ready
 `retry()` backs the "Try Again" button, `cancelUnlock()` returns to `.ready` without an
 error, and `stop()` unmounts when the screen goes away. Opening Settings is the host's
 call — VirdeeKit does not reach for `UIApplication`.
+
+`state.credential` is the one failure `retry()` cannot clear: `.revoked` when the
+property cancelled the key, typically on a room move, and `.expired` when the stay is
+over. The key is gone from the phone either way, and only a new reservation brings one
+back. It stays callable rather than silently ignored — the kit reports, the screen
+decides.
 
 **The two flows are mutually exclusive.** Virdee allow one consumer of the key per
 access grant, so starting a controller while their screen is presented — or the reverse

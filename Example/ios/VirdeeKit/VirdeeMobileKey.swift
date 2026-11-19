@@ -55,6 +55,29 @@ public enum VirdeeBluetoothIssue: String, Equatable, Sendable {
     }
 }
 
+/// Why the key's credential is unusable, when it is.
+///
+/// These are the only failures `retry()` cannot recover: provisioning would run
+/// again against the same dead access grant and fail the same way. A screen that
+/// offers "Try Again" here sends the guest round a loop, so check this first and
+/// point them at the front desk instead.
+public enum VirdeeCredentialIssue: String, Equatable, Sendable {
+    /// `CREDENTIAL_CANCELLED` — the property revoked the key, typically on a room
+    /// move. Arrives both from the live revoke event and, since SEOS 1.1.2, from a
+    /// provisioning attempt that finds the credential already gone.
+    case revoked
+    /// `CREDENTIAL_EXPIRED` — the stay is over.
+    case expired
+
+    init?(code: String?) {
+        switch code {
+        case "CREDENTIAL_CANCELLED": self = .revoked
+        case "CREDENTIAL_EXPIRED":   self = .expired
+        default:                     return nil
+        }
+    }
+}
+
 /// Everything a custom key screen needs. Published on the main queue.
 public struct VirdeeMobileKeyState: Equatable, Sendable {
 
@@ -66,6 +89,9 @@ public struct VirdeeMobileKeyState: Equatable, Sendable {
     /// Set only when the failure is a Bluetooth one. Check this before
     /// `errorMessage`: these cases have their own screens.
     public let bluetooth: VirdeeBluetoothIssue?
+    /// Set only when the credential behind the key is gone. Nothing the guest can
+    /// do on this screen fixes it, so hide "Try Again" when this is non-nil.
+    public let credential: VirdeeCredentialIssue?
     /// Vendor error code — stable, branch on this.
     public let errorCode: String?
     /// Vendor error text — for humans, not stable, and not always worth showing.
@@ -91,6 +117,7 @@ public struct VirdeeMobileKeyState: Equatable, Sendable {
         phase: .idle,
         isRecovering: false,
         bluetooth: nil,
+        credential: nil,
         errorCode: nil,
         errorMessage: nil,
         errorCount: 0,
@@ -132,6 +159,9 @@ public protocol VirdeeMobileKeyController: AnyObject {
     /// The "Try Again" button. Retries the unlock when a key exists, and re-runs
     /// provisioning when it does not — the same button covers both, because a guest
     /// cannot tell "the key could not be issued" from "the door did not open".
+    ///
+    /// It cannot recover a `credential` issue, which is why the state reports one
+    /// separately: there the button should not be on screen at all.
     func retry()
     /// Clears the error without retrying.
     func dismissError()
