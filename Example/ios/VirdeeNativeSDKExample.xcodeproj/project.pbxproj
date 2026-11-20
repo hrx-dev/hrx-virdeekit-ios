@@ -878,7 +878,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_dylib;
-				MARKETING_VERSION = 0.8.0;
+				MARKETING_VERSION = 0.8.1;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-ffile-prefix-map=$(SRCROOT)/..=/VirdeeKit",
@@ -925,7 +925,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = mh_dylib;
-				MARKETING_VERSION = 0.8.0;
+				MARKETING_VERSION = 0.8.1;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-ffile-prefix-map=$(SRCROOT)/..=/VirdeeKit",

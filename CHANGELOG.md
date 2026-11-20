@@ -2,6 +2,30 @@
 
 Versions are git tags; SwiftPM resolves by tag. See README for the release procedure.
 
+## 0.8.1
+
+Dependency maintenance only. No API change, no Virdee SDK change.
+
+- `nanoid` 3.3.16 → 3.3.20, reached through `@react-navigation/native`. Closes the
+  advisory on `< 3.3.18`. The fix is inside the `^3.3.11` range react-navigation
+  declares, so nothing breaks. `sdk-core`'s own `nanoid` 5.1.16 is outside the affected
+  range and was left alone. react-navigation imports only `nanoid/non-secure`, which is
+  byte-identical between the two versions — the advisory is in `index.js`, which never
+  reached the bundle. `main.jsbundle` is therefore unchanged by this release.
+- `@react-native-community/cli` and `@react-native-community/cli-platform-ios`:
+  `"latest"` → `20.2.0`. Both already resolved to 20.2.0, so no resolved version changed
+  — this only removes the floating spec, the same trap the exact SDK pins closed in
+  0.8.0.
+
+`nanoid` is the only version that moved in `yarn.lock`.
+
+The remaining open advisories on `Example/yarn.lock` are build tooling that never
+reaches the bundle. The one exception, `decode-uri-component` 0.2.2, does ship but
+cannot be upgraded within the `^0.2.2` that `query-string@7.1.3` declares.
+
+Not verified: the key flow needs a physical device. Checked here is that both slices
+build clean and stamp 0.8.1, and that a consumer compiles against every public type.
+
 ## 0.8.0
 
 ### Virdee SDK 4.3.2 and SEOS 1.1.2
